@@ -8,6 +8,8 @@ app = Flask(__name__)
 
 APP_VERSION = os.environ.get("APP_VERSION", "v1")
 APP_NAME = os.environ.get("APP_NAME", "example")
+CONFIG_VALUE = os.environ.get("CONFIG_VALUE", "(brak - ConfigMap niepodpięty)")
+SECRET_VALUE = os.environ.get("SECRET_VALUE", "(brak - Secret niepodpięty)")
 
 
 @app.route("/")
@@ -18,6 +20,8 @@ def index():
         f"<h1>{APP_NAME}</h1>"
         f"<p>Wersja: {APP_VERSION}</p>"
         f"<p>Pod: {hostname}</p>"
+        f"<p>Z ConfigMap: {CONFIG_VALUE}</p>"
+        f"<p>Z Secret: {SECRET_VALUE}</p>"
         "</body></html>\n"
     )
 
